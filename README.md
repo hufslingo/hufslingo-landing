@@ -1,6 +1,6 @@
 # Please graduate me 랜딩
 
-`pleasegraduate.me`에서 제공할 소개와 로그인 없는 체험을 위한 독립 저장소다. 서비스 앱은 `https://app.pleasegraduate.me/login`으로 연결한다. 원격 저장소 생성, DNS 변경과 Cloudflare 배포는 아직 수행하지 않았다.
+`pleasegraduate.me`에서 제공하는 소개와 로그인 없는 체험을 위한 독립 저장소다. 서비스 앱은 `https://app.pleasegraduate.me/login`으로 연결한다. Cloudflare Pages에서 독립적으로 정적 배포한다.
 
 Next.js 16, React, TypeScript, vanilla-extract를 사용한다. `output: 'export'`와 `images.unoptimized: true`로 서버 없이 `out/`을 생성한다. Next.js 전용 플러그인을 위해 개발·빌드는 webpack을 사용한다.
 
@@ -33,11 +33,11 @@ pnpm build
 
 `pnpm check`는 Prettier 적용, ESLint, 타입 검사를 순서대로 실행한다. `pnpm check:ci`는 포맷을 변경하지 않는다. `pnpm build`로 `out/`이 생성된다. `next start`는 정적 export에 사용하지 않는다.
 
-## 이후 Cloudflare Pages 설정
+## Cloudflare Pages 설정
 
 | 항목                  | 값                              |
 | --------------------- | ------------------------------- |
-| 프레임워크            | Next.js (Static HTML Export)    |
+| 프레임워크            | 없음 (정적 export)              |
 | 빌드 명령             | `pnpm build`                    |
 | 출력 디렉터리         | `out`                           |
 | Node.js               | `22`                            |

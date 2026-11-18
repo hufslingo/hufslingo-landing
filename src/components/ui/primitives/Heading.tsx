@@ -2,7 +2,7 @@ import type { HTMLAttributes } from 'react';
 import * as styles from './Heading.css';
 
 /** 문서 단계와 표시 크기를 고르는 제목 속성이다. */
-export type HeadingProps = Omit<HTMLAttributes<HTMLHeadingElement>, 'color'> & {
+type HeadingProps = Omit<HTMLAttributes<HTMLHeadingElement>, 'color'> & {
   level: 1 | 2 | 3 | 4 | 5 | 6;
   type?: keyof typeof styles.type;
   weight?: 'bold';

@@ -15,7 +15,7 @@ export function learningUnits(
 }
 
 /** 차이 표시는 언어 문자·문장부호·공백을 제거하지 않고 분절한다. */
-export function tokens(text: string): string[] {
+function tokens(text: string): string[] {
   const locale = /[\u0e00-\u0e7f]/u.test(text) ? 'th' : 'en';
 
   return Array.from(

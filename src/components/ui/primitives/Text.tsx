@@ -2,7 +2,7 @@ import type { HTMLAttributes } from 'react';
 import * as styles from './Text.css';
 
 /** 글자 유형, 크기, 색, 굵기, 숫자 서체와 줄 수 제한을 고르는 본문 글자 속성이다. */
-export type TextProps = Omit<HTMLAttributes<HTMLElement>, 'color'> & {
+type TextProps = Omit<HTMLAttributes<HTMLElement>, 'color'> & {
   as?: 'span' | 'p' | 'h3';
   type?: keyof typeof styles.type;
   size?: keyof typeof styles.size;
