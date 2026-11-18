@@ -14,12 +14,7 @@ export function DemoPlayer({
   repeat: boolean;
 }) {
   const { mount, ready, error, replay, toggle, playing, waiting, blocked } =
-    useYouTubePlayer(demoLesson.youtubeId, segment, {
-      autoReplay: repeat,
-      replayDelay: 1,
-      replayCount: null,
-      playbackRate: 1,
-    });
+    useYouTubePlayer(demoLesson.youtubeId, segment, repeat);
 
   return (
     <div className={styles.root}>
