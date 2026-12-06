@@ -19,7 +19,7 @@ describe('배포에 포함하는 체험 자료', () => {
     }
   });
 
-  it('모든 구절에서 빈칸이 출제되고 두 모드 모두 채점할 수 있다', () => {
+  it('모든 구절에 서로 다른 네 보기가 있고 원문과 일치하는 보기를 채점한다', () => {
     for (const segment of demoLesson.segments) {
       const indices = blankIndices(segment.text, 20, segment.blankCandidates);
       const words = learningUnits(segment.text);
@@ -36,9 +36,9 @@ describe('배포에 포함하는 체험 자료', () => {
         ).correct
       ).toBe(true);
 
-      expect(gradeAnswer(segment.text, 'full', segment.text).correct).toBe(
-        true
-      );
+      expect(indices).toHaveLength(1);
+      expect(new Set(segment.choices).size).toBe(4);
+      expect(segment.choices).toContain(words[indices[0]]);
     }
   });
 });

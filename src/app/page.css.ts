@@ -42,7 +42,7 @@ export const eyebrow = style([
     padding: '6px 12px',
     borderRadius: vars.radius.pill,
     background: vars.color.canvas,
-    color: '#33363F',
+    color: vars.color.body,
     fontSize: vars.fontSize.label,
     fontWeight: 800,
   },
@@ -69,7 +69,7 @@ export const title = style([
 ]);
 
 /** 제목 둘째 줄을 브랜드 청록으로 강조한다. */
-export const titleAccent = style({ color: vars.color.accent });
+export const titleAccent = style({ color: vars.color.onAccent });
 
 /** 설명 문단을 읽기 좋은 폭으로 제한한다. */
 export const subtitle = style([
@@ -146,8 +146,8 @@ export const account = style({
   margin: 0,
   padding: '72px 24px',
   borderRadius: 28,
-  background: '#16181D',
-  color: '#FFFFFF',
+  background: vars.color.ink,
+  color: vars.color.onDark,
   textAlign: 'center',
   '@media': {
     '(max-width: 800px)': { padding: '48px 20px', borderRadius: 20 },

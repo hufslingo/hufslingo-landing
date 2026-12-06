@@ -3,8 +3,8 @@ import * as styles from './MethodStrip.css';
 
 const methods = [
   { label: 'PDF 읽기', shape: 'pdf' },
-  { label: '영상 받아쓰기', shape: 'video' },
-  { label: '빈칸 채우기', shape: 'blank' },
+  { label: '영상 듣기', shape: 'video' },
+  { label: '객관식 빈칸', shape: 'blank' },
   { label: '조교 Q&A', shape: 'question' },
   { label: '표현집 복습', shape: 'review' },
 ] as const;

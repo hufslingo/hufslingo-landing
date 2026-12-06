@@ -23,8 +23,8 @@ export const root = style(
 export const tone = styleVariants(
   {
     neutral: { background: vars.color.neutral, color: vars.color.ink },
-    brand: { background: vars.color.selected, color: vars.color.accent },
-    success: { background: vars.color.selected, color: vars.color.accent },
+    brand: { background: vars.color.brandSubtle, color: vars.color.onAccent },
+    success: { background: vars.color.success, color: vars.color.match },
     info: { background: vars.color.infoBackground, color: vars.color.info },
     warning: { background: vars.color.notice, color: vars.color.warning },
     error: { background: vars.color.errorBackground, color: vars.color.error },
@@ -36,7 +36,7 @@ export const tone = styleVariants(
     // 흰 숫자가 작은 글자 대비 기준을 넘도록 밝은 주황 대신 진한 연속 학습 색을 쓴다.
     count: {
       background: vars.color.streak,
-      color: vars.color.onAccent,
+      color: vars.color.onDark,
       fontFamily: vars.font.numeric,
       fontVariantNumeric: 'tabular-nums',
       letterSpacing: 0,

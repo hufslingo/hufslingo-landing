@@ -5,7 +5,6 @@ import { Card } from '@/components/ui/primitives/Card';
 import { Text } from '@/components/ui/primitives/Text';
 import { Select } from '@/components/ui/primitives/Select';
 import { demoLesson } from '@/domains/demo/lib/lesson';
-import type { Mode } from '@/domains/demo/model/contracts';
 import { DemoGuide } from './DemoGuide';
 import { DemoPlayer } from './DemoPlayer';
 import { DemoAnswer } from './DemoAnswer';
@@ -14,7 +13,6 @@ import * as styles from './DemoStudy.css';
 /** 영상 외 학습 데이터와 채점은 모두 브라우저 안에서 처리한다. */
 export function DemoStudy() {
   const [index, setIndex] = useState(0);
-  const [mode, setMode] = useState<Mode>('blank');
   const [loaded, setLoaded] = useState(false);
   const [repeat, setRepeat] = useState(false);
   const segment = demoLesson.segments[index];
@@ -33,7 +31,9 @@ export function DemoStudy() {
             />
           ) : (
             <div className={styles.placeholder}>
-              <Text as='p'>짧은 영어 영상을 듣고 받아써 보세요.</Text>
+              <Text as='p'>
+                짧은 영어 영상을 듣고 빈칸에 들어갈 표현을 고르세요.
+              </Text>
               <Button
                 type='button'
                 onClick={() => setLoaded(true)}>
@@ -77,31 +77,18 @@ export function DemoStudy() {
               다음 구절
             </Button>
           </div>
-          <Select
-            label='받아쓰기 방식'
-            value={mode}
-            onChange={(event) => setMode(event.target.value as Mode)}>
-            <option value='blank'>빈칸 받아쓰기</option>
-            <option value='full'>전체 받아쓰기</option>
-          </Select>
-          {demoLesson.segments.flatMap((item) =>
-            (['blank', 'full'] as const).map((answerMode) => (
-              <div
-                key={`${item.id}-${answerMode}`}
-                hidden={item.id !== segment.id || answerMode !== mode}>
-                <DemoAnswer
-                  segment={item}
-                  mode={answerMode}
-                />
-              </div>
-            ))
-          )}
+          {demoLesson.segments.map((item) => (
+            <div
+              key={item.id}
+              hidden={item.id !== segment.id}>
+              <DemoAnswer segment={item} />
+            </div>
+          ))}
           <Text
             as='p'
             size='sm'
             color='secondary'>
-            체험 기록은 이 화면에서만 유지돼요. 대소문자와 문장부호까지 입력해
-            주세요.
+            구절을 이동해도 선택한 보기는 이 화면에 남아요.
           </Text>
         </Card>
       </div>

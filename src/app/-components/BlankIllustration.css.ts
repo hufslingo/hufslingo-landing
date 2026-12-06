@@ -24,7 +24,7 @@ export const blank = style({
   display: 'inline-block',
   minWidth: 110,
   borderBottom: `3px solid ${vars.color.accent}`,
-  color: vars.color.accent,
+  color: vars.color.onAccent,
 });
 
 /** 보기 타일을 한 줄에 흘려 두고 좁은 화면에서는 줄바꿈한다. */
@@ -51,5 +51,5 @@ export const tile = style({
 export const tileCorrect = style({
   borderColor: vars.color.accent,
   background: vars.color.selected,
-  color: vars.color.accent,
+  color: vars.color.onAccent,
 });

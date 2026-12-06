@@ -195,7 +195,7 @@ export const numeric = style({
 
 /** 밑줄형 인라인 빈칸으로, 문장 글자 크기를 따르고 채운 글자는 숫자 서체 청록으로 보인다. */
 export const blank = style({
-  color: vars.color.accent,
+  color: vars.color.onAccent,
   fontFamily: vars.font.numeric,
   fontSize: 'inherit',
   fontWeight: vars.fontWeight.bold,

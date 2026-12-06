@@ -1,10 +1,11 @@
+import { vars } from '@/lib/styles/theme.css';
 import { useId } from 'react';
 import * as styles from './GraduationStamp.css';
 
-/** 큰 성취 순간에 PLEASE GRADUATE ME 문구를 두른 PGM 도장을 찍고, 가운데 글자나 번진 모양을 고를 수 있다. */
+/** 완료와 오류 화면에 서비스 도장을 표시하고 필요한 경우 상태 문구를 넣는다. */
 export function GraduationStamp({
   size = 96,
-  label = 'PGM',
+  label,
   faded = false,
 }: {
   size?: number;
@@ -13,9 +14,7 @@ export function GraduationStamp({
 }) {
   // 한 화면에 도장이 여럿이어도 원형 문구 경로가 서로 겹치지 않게 고유 id를 쓴다.
   const pathId = 'stamp-' + useId().replace(/[^a-zA-Z0-9-]/g, '');
-  // 기본 PGM 도장의 글자 배치는 그대로 두고 다른 글자일 때만 시안의 크기로 맞춘다.
-  const custom = label !== 'PGM';
-  const ink = faded ? '#9EA2AD' : '#0B7A62';
+  const ink = faded ? vars.color.disabled : vars.color.onAccent;
 
   return (
     <svg
@@ -43,37 +42,48 @@ export function GraduationStamp({
         cx='60'
         cy='60'
         r='33'
-        fill={faded ? '#E6E7EB' : '#0B7A62'}
+        fill={label ? ink : '#FFFFFF'}
       />
       {faded && (
         <path
           d='M36 52c8-4 14 6 24 2s14-8 24-2v14c-10-4-16 2-24 4s-16-6-24-2z'
-          fill='#B9BCC5'
+          fill={vars.color.inputBorder}
         />
       )}
       <text
-        fontFamily='"Space Grotesk", sans-serif'
+        fontFamily={vars.font.numeric}
         fontWeight='700'
         fontSize='11.5'
         letterSpacing='2.4'
         fill={ink}
         opacity={faded ? 0.75 : undefined}>
         <textPath href={'#' + pathId}>
-          PLEASE · GRADUATE · ME · PLEASE · GRADUATE · ME ·
+          HUFS LINGO · HUFS LINGO · HUFS LINGO ·
         </textPath>
       </text>
-      <text
-        x='60'
-        y={custom ? '68' : '67'}
-        textAnchor='middle'
-        fontFamily='"Space Grotesk", sans-serif'
-        fontWeight='700'
-        fontSize={custom ? '22' : '20'}
-        letterSpacing={custom ? '-0.5' : undefined}
-        fill='#FFFFFF'
-        opacity={faded ? 0.9 : undefined}>
-        {label}
-      </text>
+      {label ? (
+        <text
+          x='60'
+          y='68'
+          textAnchor='middle'
+          fontFamily={vars.font.numeric}
+          fontWeight='700'
+          fontSize='22'
+          letterSpacing='-0.5'
+          fill='#FFFFFF'
+          opacity={faded ? 0.9 : undefined}>
+          {label}
+        </text>
+      ) : (
+        <image
+          href='/brand/hufs-lingo.svg'
+          x='34'
+          y='34'
+          width='52'
+          height='52'
+          opacity={faded ? 0.65 : undefined}
+        />
+      )}
     </svg>
   );
 }

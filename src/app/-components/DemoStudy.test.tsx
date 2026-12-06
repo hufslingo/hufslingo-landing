@@ -18,30 +18,26 @@ function click(label: string) {
   act(() => button!.click());
 }
 
-function changeMode(value: 'blank' | 'full') {
-  const select = container.querySelectorAll<HTMLSelectElement>('select')[1];
+function activeBlank() {
+  return Array.from(
+    container.querySelectorAll<HTMLSelectElement>('form select')
+  ).find((item) => !item.closest('[hidden]'))!;
+}
 
+function choose(value: string) {
   act(() => {
+    const select = activeBlank();
+
     select.value = value;
     select.dispatchEvent(new Event('change', { bubbles: true }));
   });
 }
 
-function fill(input: HTMLInputElement | HTMLTextAreaElement, value: string) {
-  act(() => {
-    // React가 추적하는 현재 값과 사용자 입력 이벤트를 구분한다.
-    const prototype =
-      input instanceof HTMLTextAreaElement
-        ? HTMLTextAreaElement.prototype
-        : HTMLInputElement.prototype;
+function correctAnswer() {
+  const segment = demoLesson.segments[0];
+  const [index] = blankIndices(segment.text, 20, segment.blankCandidates);
 
-    Object.getOwnPropertyDescriptor(prototype, 'value')!.set!.call(
-      input,
-      value
-    );
-
-    input.dispatchEvent(new Event('input', { bubbles: true }));
-  });
+  return learningUnits(segment.text)[index];
 }
 
 beforeEach(() => {
@@ -65,50 +61,34 @@ afterEach(() => {
 });
 
 describe('정적 체험 화면', () => {
-  it('입력과 채점, 구절 이동, 모드 전환을 서버 호출 없이 처리한다', () => {
+  it('네 보기에서 고른 답안을 채점하고 구절을 이동해도 선택을 보존한다', () => {
     expect(container.querySelector('iframe')).toBeNull();
-    const segment = demoLesson.segments[0];
-    const words = learningUnits(segment.text);
+    expect(container.querySelector('textarea')).toBeNull();
 
-    const answers = blankIndices(segment.text, 20, segment.blankCandidates).map(
-      (index) => words[index]
-    );
+    const answers = Array.from(
+      activeBlank().options,
+      (option) => option.value
+    ).filter(Boolean);
 
-    const inputs = [
-      ...container.querySelectorAll<HTMLInputElement>('input'),
-    ].filter((item) => !item.closest('[hidden]'));
-
-    inputs.forEach((input, index) => fill(input, answers[index]));
+    expect(answers).toHaveLength(4);
+    choose(answers.find((word) => word !== correctAnswer())!);
+    click('채점하기');
+    expect(container.textContent).toContain('원문과 다른 부분');
+    choose(correctAnswer());
     click('채점하기');
     expect(container.textContent).toContain('직접 맞혔어요!');
-    changeMode('full');
-
-    const textarea = [
-      ...container.querySelectorAll<HTMLTextAreaElement>('textarea'),
-    ].find((item) => !item.closest('[hidden]'))!;
-
-    fill(textarea, segment.text);
-    click('채점하기');
-    expect(textarea.value).toBe(segment.text);
-    changeMode('blank');
-    expect(inputs[0].value).toBe(answers[0]);
     click('다음 구절');
+    expect(activeBlank().value).toBe('');
     click('이전 구절');
-    expect(inputs[0].value).toBe(answers[0]);
+    expect(activeBlank().value).toBe(correctAnswer());
     expect(network).not.toHaveBeenCalled();
     expect(document.querySelector('script[src*="youtube.com"]')).toBeNull();
   });
 
   it('힌트와 정답을 본 시도는 직접 맞힌 기록과 구분한다', () => {
-    changeMode('full');
     click('힌트');
     click('정답 보기');
-
-    const textarea = [
-      ...container.querySelectorAll<HTMLTextAreaElement>('textarea'),
-    ].find((item) => !item.closest('[hidden]'))!;
-
-    fill(textarea, demoLesson.segments[0].text);
+    choose(correctAnswer());
     click('채점하기');
     expect(container.textContent).toContain('도움을 받아 완성했어요.');
     expect(container.textContent).not.toContain('직접 맞혔어요!');

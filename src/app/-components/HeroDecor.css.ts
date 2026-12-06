@@ -36,9 +36,9 @@ const chip = style([
   {
     padding: '10px 16px',
     borderRadius: 14,
-    border: '1.5px solid #DADCE1',
+    border: `1.5px solid ${vars.color.lineStrong}`,
     borderBottomWidth: 4,
-    background: '#FFFFFF',
+    background: vars.color.surface,
     color: vars.color.ink,
     fontSize: 17,
     fontWeight: 700,
@@ -54,9 +54,9 @@ export const item = styleVariants({
     {
       right: '8%',
       top: 120,
-      borderColor: '#12A47F',
-      background: '#E3F4EE',
-      color: '#0B7A62',
+      borderColor: vars.color.accent,
+      background: vars.color.selected,
+      color: vars.color.onAccent,
       animationDuration: '6s',
       animationDelay: '-2s',
       vars: { [tilt]: '5deg' },
@@ -72,7 +72,7 @@ export const item = styleVariants({
       gap: 5,
       padding: '12px 14px',
       borderRadius: 14,
-      background: '#FFF1E6',
+      background: vars.color.notice,
       animationDuration: '5.5s',
       animationDelay: '-1s',
     },
@@ -89,7 +89,11 @@ export const item = styleVariants({
   ],
 });
 
-const bar = style({ width: 6, borderRadius: 3, background: '#F97316' });
+const bar = style({
+  width: 6,
+  borderRadius: 3,
+  background: vars.color.streakBright,
+});
 
 /** 음성 파형 막대의 높이를 들쭉날쭉하게 나눈다. */
 export const bars = styleVariants({

@@ -13,6 +13,7 @@ export const demoLessonSchema = z.object({
           end: z.number().positive(),
           text: z.string().min(1).max(5000),
           translation: z.string().nullable().optional(),
+          choices: z.array(z.string().min(1)).length(4),
           blankCandidates: z
             .array(z.number().int().nonnegative())
             .nullable()

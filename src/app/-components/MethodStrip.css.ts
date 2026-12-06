@@ -29,8 +29,11 @@ const shape = style({ flex: 'none', width: 22, height: 22, borderRadius: 6 });
 /** 학습 방식마다 색과 모양을 달리해 한눈에 구별하게 한다. */
 export const shapes = styleVariants({
   pdf: [shape, { background: '#8B7CF6' }],
-  video: [shape, { background: '#16181D' }],
-  blank: [shape, { background: '#F97316', borderRadius: '50%' }],
-  question: [shape, { background: '#12A47F', borderRadius: '6px 6px 6px 0' }],
+  video: [shape, { background: vars.color.ink }],
+  blank: [shape, { background: vars.color.streakBright, borderRadius: '50%' }],
+  question: [
+    shape,
+    { background: vars.color.accent, borderRadius: '6px 6px 6px 0' },
+  ],
   review: [shape, { background: '#1D4ED8' }],
 });

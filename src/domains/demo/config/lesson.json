@@ -8,9 +8,10 @@
       "end": 6.76,
       "text": "This is crazy, Ben.",
       "translation": null,
-      "blankCandidates": null,
+      "blankCandidates": [2],
       "version": 1,
-      "units": ["This", "is", "crazy,", "Ben."]
+      "units": ["This", "is", "crazy,", "Ben."],
+      "choices": ["busy,", "crazy,", "easy,", "noisy,"]
     },
     {
       "id": "09d2475a-2e67-472a-922b-c4aa98aaa7aa",
@@ -18,7 +19,7 @@
       "end": 7.98,
       "text": "Two desks are not going to fit in here.",
       "translation": null,
-      "blankCandidates": null,
+      "blankCandidates": [6],
       "version": 1,
       "units": [
         "Two",
@@ -30,7 +31,8 @@
         "fit",
         "in",
         "here."
-      ]
+      ],
+      "choices": ["sit", "fill", "fit", "fall"]
     },
     {
       "id": "8d7dc330-8302-49b9-8f5c-b1a3e2fb6cd2",
@@ -38,9 +40,10 @@
       "end": 8.56,
       "text": "No, I promise.",
       "translation": null,
-      "blankCandidates": null,
+      "blankCandidates": [2],
       "version": 1,
-      "units": ["No,", "I", "promise."]
+      "units": ["No,", "I", "promise."],
+      "choices": ["promise.", "agree.", "remember.", "understand."]
     },
     {
       "id": "5e581ce9-2baf-45e3-bef1-614d90221e69",
@@ -48,9 +51,10 @@
       "end": 9.44,
       "text": "I'll stay out of your way.",
       "translation": null,
-      "blankCandidates": null,
+      "blankCandidates": [1],
       "version": 1,
-      "units": ["I'll", "stay", "out", "of", "your", "way."]
+      "units": ["I'll", "stay", "out", "of", "your", "way."],
+      "choices": ["stand", "step", "stop", "stay"]
     },
     {
       "id": "cfdfdef9-149d-4d37-8d31-92aaca4bb677",
@@ -58,7 +62,7 @@
       "end": 11.66,
       "text": "That's impossible because now I don't have room for...",
       "translation": null,
-      "blankCandidates": null,
+      "blankCandidates": [1],
       "version": 1,
       "units": [
         "That's",
@@ -70,7 +74,8 @@
         "have",
         "room",
         "for..."
-      ]
+      ],
+      "choices": ["important", "impossible", "impressive", "impatient"]
     },
     {
       "id": "926fef4f-561e-42f7-8f80-7733343cbdad",
@@ -78,9 +83,10 @@
       "end": 12.08,
       "text": "Hi.",
       "translation": null,
-      "blankCandidates": null,
+      "blankCandidates": [0],
       "version": 1,
-      "units": ["Hi."]
+      "units": ["Hi."],
+      "choices": ["Bye.", "Hey.", "Hi.", "Why."]
     },
     {
       "id": "5c7799ce-e3bd-445c-9788-510e2c2a1267",
@@ -88,9 +94,10 @@
       "end": 13.66,
       "text": "This is good, right?",
       "translation": null,
-      "blankCandidates": null,
+      "blankCandidates": [2],
       "version": 1,
-      "units": ["This", "is", "good,", "right?"]
+      "units": ["This", "is", "good,", "right?"],
+      "choices": ["good,", "great,", "fine,", "fair,"]
     },
     {
       "id": "cf0fdedc-55eb-4c33-a20f-f012ce058663",
@@ -98,9 +105,10 @@
       "end": 15.44,
       "text": "I like this arrangement.",
       "translation": null,
-      "blankCandidates": null,
+      "blankCandidates": [3],
       "version": 1,
-      "units": ["I", "like", "this", "arrangement."]
+      "units": ["I", "like", "this", "arrangement."],
+      "choices": ["assignment.", "agreement.", "apartment.", "arrangement."]
     },
     {
       "id": "fca66f06-8505-4e2a-acdc-d7f97b96f6b8",
@@ -108,7 +116,7 @@
       "end": 18.04,
       "text": "Becky, I want you to let Ben give you a hand, okay?",
       "translation": null,
-      "blankCandidates": null,
+      "blankCandidates": [10],
       "version": 1,
       "units": [
         "Becky,",
@@ -123,7 +131,8 @@
         "a",
         "hand,",
         "okay?"
-      ]
+      ],
+      "choices": ["chance,", "hand,", "call,", "ride,"]
     },
     {
       "id": "b243a556-e7b5-40e3-918d-5622b718c1e7",
@@ -131,9 +140,10 @@
       "end": 19.7,
       "text": "And CC him on all my emails.",
       "translation": null,
-      "blankCandidates": null,
+      "blankCandidates": [6],
       "version": 1,
-      "units": ["And", "CC", "him", "on", "all", "my", "emails."]
+      "units": ["And", "CC", "him", "on", "all", "my", "emails."],
+      "choices": ["letters.", "messages.", "emails.", "notes."]
     }
   ]
 }

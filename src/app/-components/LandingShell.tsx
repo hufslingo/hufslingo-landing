@@ -17,7 +17,7 @@ export function LandingShell({ children }: { children: ReactNode }) {
         label='서비스 소개'
         heading={
           <TopNavHeading
-            heading='Please graduate me'
+            heading='HUFS Lingo'
             headingHref='/'
             logo={<BrandLogo />}
           />
@@ -33,7 +33,7 @@ export function LandingShell({ children }: { children: ReactNode }) {
       <main className={styles.main}>{children}</main>
       <footer className={styles.footer}>
         <HStack gap={4}>
-          <Text weight='bold'>Please graduate me</Text>
+          <Text weight='bold'>HUFS Lingo</Text>
           <Text color='secondary'>읽고, 듣고, 질문하며 나의 언어로.</Text>
           <Link href={appLoginUrl}>학습 시작하기</Link>
         </HStack>

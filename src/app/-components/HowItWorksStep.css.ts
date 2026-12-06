@@ -24,7 +24,7 @@ export const copy = style({
 
 /** 단계 번호를 청록 숫자로 작게 표시한다. */
 export const number = style({
-  color: vars.color.accent,
+  color: vars.color.onAccent,
   fontSize: 13,
   fontWeight: 700,
   letterSpacing: '0.06em',
@@ -43,7 +43,7 @@ export const visual = style({
   justifyContent: 'center',
   padding: 32,
   borderRadius: 24,
-  background: '#F5F6F8',
+  background: vars.color.canvas,
   boxSizing: 'border-box',
   '@media': { '(max-width: 800px)': { minHeight: 200, padding: 20 } },
 });

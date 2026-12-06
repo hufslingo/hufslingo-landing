@@ -59,7 +59,7 @@ export const base = style({
   }),
 });
 
-const pressedColor = { color: vars.color.accent };
+const pressedColor = { color: vars.color.onAccent };
 
 const pressedBox = {
   background: vars.color.selected,
@@ -67,7 +67,7 @@ const pressedBox = {
 };
 
 const pressedHoverBox = { background: vars.color.selectedHover };
-const disabledColor = { color: vars.color.subtle };
+const disabledColor = { color: vars.color.disabled };
 
 const disabledBox = {
   background: vars.color.neutral,
@@ -81,15 +81,16 @@ export const variant = styleVariants({
     selectors: { '&:disabled': disabledColor },
     ...layered({
       background: vars.color.accent,
+      borderBottom: `3px solid ${vars.color.accentLine}`,
       selectors: {
         [`&:hover${enabled}`]: { background: vars.color.accentHover },
         [`&:active${enabled}`]: { background: vars.color.accentPressed },
-        '&:disabled': { background: vars.color.neutral },
+        '&:disabled': disabledBox,
       },
     }),
   },
   ink: {
-    color: vars.color.onAccent,
+    color: vars.color.onDark,
     selectors: {
       '&[aria-pressed="true"]': pressedColor,
       '&:disabled': disabledColor,
@@ -142,7 +143,7 @@ export const variant = styleVariants({
     }),
   },
   danger: {
-    color: vars.color.onAccent,
+    color: vars.color.onDark,
     selectors: { '&:disabled': disabledColor },
     ...layered({
       background: vars.color.error,
@@ -207,7 +208,7 @@ export const variant = styleVariants({
     }),
   },
   'success-outline': {
-    color: vars.color.accentPressed,
+    color: vars.color.onAccent,
     selectors: { '&:disabled': disabledColor },
     ...layered({
       background: vars.color.surface,
@@ -227,7 +228,7 @@ const pressedInkTarget =
 
 /** 사이드바·필터 칩처럼 선택 항목을 먹색 바탕 흰 글자로 강조하는 선택 표시다. */
 export const pressedInk = style({
-  selectors: { [pressedInkTarget]: { color: vars.color.onAccent } },
+  selectors: { [pressedInkTarget]: { color: vars.color.onDark } },
   ...layered({
     selectors: {
       [pressedInkTarget]: {
@@ -371,7 +372,7 @@ export const raised = style({
   fontWeight: vars.fontWeight.heavy,
   lineHeight: 1.3,
   selectors: {
-    [raisedSelected]: { color: vars.color.accent },
+    [raisedSelected]: { color: vars.color.onAccent },
     [raisedDisabled]: { color: vars.color.subtle },
   },
   ...layered({

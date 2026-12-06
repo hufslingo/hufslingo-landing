@@ -21,7 +21,7 @@ export const icon = style({
   width: 56,
   height: 56,
   flexShrink: 0,
-  color: vars.color.accent,
+  color: vars.color.onAccent,
   background: vars.color.selected,
   borderRadius: vars.radius.panel,
 });

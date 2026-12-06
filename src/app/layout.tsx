@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://pleasegraduate.me'),
   alternates: { canonical: '/' },
   icons: { icon: '/icon.svg' },
-  title: 'Please graduate me | 문맥으로 배우는 언어',
+  title: 'HUFS Lingo | 문맥으로 배우는 언어',
   description: '읽고, 듣고, 질문하며 나의 언어로 만들어 가세요.',
 };
 

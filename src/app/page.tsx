@@ -81,13 +81,13 @@ export default function Home() {
         <HowItWorksStep
           number='01'
           title='나의 자료에서 시작해요'
-          description='PDF를 올리거나 공개 YouTube 주소를 붙여 넣으면, 번역과 핵심 단어, 요약이 준비돼요.'
+          description='내 수업 PDF를 올리거나 운영자가 공개한 영상과 기사·블로그를 골라 공부해요.'
           illustration={<SourceIllustration />}
         />
         <HowItWorksStep
           number='02'
           title='한 구절씩, 내 속도로'
-          description='읽기만 하지 않고 빈칸 채우기와 받아쓰기로 직접 풀어 봐요. 풀 때마다 XP가 쌓여요.'
+          description='영상 구절을 듣고 네 가지 보기에서 빈칸에 맞는 표현을 골라요. 풀 때마다 XP가 쌓여요.'
           illustration={<BlankIllustration />}
           reversed
         />
@@ -116,10 +116,10 @@ export default function Home() {
               as='p'
               display='block'
               color='secondary'>
-              들리는 만큼 쓰고, 안 들린 부분은 다시 들어 보세요.
+              구절을 듣고 보기를 고르세요. 놓친 부분은 다시 들을 수 있어요.
             </Text>
           </div>
-          <span className={styles.demoNote}>영어 영상 받아쓰기 체험</span>
+          <span className={styles.demoNote}>영어 영상 듣기 체험</span>
         </div>
         <DemoStudy />
       </Section>

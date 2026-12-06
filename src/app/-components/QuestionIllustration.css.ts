@@ -25,7 +25,7 @@ export const question = style([
     alignSelf: 'flex-start',
     borderRadius: '16px 16px 16px 4px',
     border: '1px solid ' + vars.color.line,
-    background: '#FFFFFF',
+    background: vars.color.surface,
     color: vars.color.ink,
   },
 ]);
@@ -36,8 +36,8 @@ export const answer = style([
   {
     alignSelf: 'flex-end',
     borderRadius: '16px 16px 4px 16px',
-    background: '#0B7A62',
-    color: '#FFFFFF',
+    background: vars.color.accent,
+    color: vars.color.onAccent,
   },
 ]);
 
@@ -46,8 +46,8 @@ export const tag = style({
   alignSelf: 'flex-end',
   padding: '4px 10px',
   borderRadius: 6,
-  background: '#E3F4EE',
-  color: '#0B7A62',
+  background: vars.color.selected,
+  color: vars.color.onAccent,
   fontSize: 11,
   fontWeight: 800,
 });

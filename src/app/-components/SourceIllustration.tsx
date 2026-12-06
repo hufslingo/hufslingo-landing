@@ -1,3 +1,4 @@
+import { vars } from '@/lib/styles/theme.css';
 import * as styles from './SourceIllustration.css';
 
 /** 학습 자료가 PDF와 영상에서 시작된다는 것을 단순한 도형으로 그린다. */
@@ -61,11 +62,11 @@ export function SourceIllustration() {
           width='140'
           height='96'
           rx='18'
-          fill='#16181D'
+          fill={vars.color.ink}
         />
         <path
           d='M58 28v40l32-20-32-20z'
-          fill='#12A47F'
+          fill={vars.color.accent}
         />
       </svg>
     </div>
