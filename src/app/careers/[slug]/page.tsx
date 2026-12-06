@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/primitives/Button';
-import { Link } from '@/components/ui/primitives/Link';
 import { jobs } from '../jobs';
 import * as styles from './page.css';
 
@@ -37,10 +36,7 @@ export default async function JobPage({ params }: Props) {
         <h1 className={styles.title}>{job.title}</h1>
       </header>
       <div className={styles.columns}>
-        <div className={styles.body}>
-          {job.body}
-          <Link href={job.source}>Notion에서 공고 보기</Link>
-        </div>
+        <div className={styles.body}>{job.body}</div>
         <aside className={styles.apply}>
           <Button
             disabled
