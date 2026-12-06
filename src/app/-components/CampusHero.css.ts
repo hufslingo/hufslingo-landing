@@ -71,7 +71,13 @@ export const seoul = style([
       background: 'url(/campus/seoul.png) center 39% / cover no-repeat',
       maskImage: 'linear-gradient(90deg,transparent,#000 29%)',
     },
-    '@media': { [mobile]: { '::after': { left: 0 } } },
+    '@media': {
+      [mobile]: {
+        backgroundPosition: 'center 39%',
+        '::before': { content: 'none' },
+        '::after': { content: 'none' },
+      },
+    },
   },
 ]);
 

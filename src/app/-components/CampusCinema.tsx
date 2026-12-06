@@ -60,6 +60,7 @@ export function CampusCinema({ children }: { children: ReactNode }) {
       '(prefers-reduced-motion: no-preference) and (min-height: 440px)'
     );
 
+    const mobile = window.matchMedia('(max-width: 700px)');
     const opening = stage.querySelector<HTMLElement>('[data-opening]')!;
     const card = opening.firstElementChild as HTMLElement;
     const film = stage.querySelector<HTMLElement>('[data-film]')!;
@@ -85,37 +86,39 @@ export function CampusCinema({ children }: { children: ReactNode }) {
       const intro = Math.min(1, Math.max(0, distance / height));
 
       if (intro !== previousIntro) {
-        // 사진의 비율을 유지하며 카드 중심을 화면 중앙으로 옮긴다.
-        const eased = easeBetween(intro, 0, 1);
-        const zoom = 1 + (scale - 1) * eased;
+        // 모바일은 전체 화면 마스크를 다시 그리지 않고 첫 장면을 불투명도로 겹친다.
+        if (!mobile.matches) {
+          // 사진의 비율을 유지하며 카드 중심을 화면 중앙으로 옮긴다.
+          const eased = easeBetween(intro, 0, 1);
+          const zoom = 1 + (scale - 1) * eased;
 
-        card.style.transform = `translateY(${centerOffset * eased}px) scale(${zoom})`;
+          card.style.transform = `translateY(${centerOffset * eased}px) scale(${zoom})`;
 
-        card.style.setProperty(
-          '--hero-ink',
-          String(1 - easeBetween(intro, 0.08, 0.46))
-        );
+          card.style.setProperty(
+            '--hero-ink',
+            String(1 - easeBetween(intro, 0.08, 0.46))
+          );
 
-        // 삽화의 노출 경계를 확대된 카드에 맞춰 마키와 바깥 여백은 섞이지 않게 한다.
-        const halfGap = (height - cardHeight * zoom) / 2;
-        const offset = centerOffset * (1 - eased);
-        const side = cardInset - (cardWidth * (zoom - 1)) / 2;
-        const radius = cardRadius * (1 - eased);
+          // 삽화의 노출 경계를 확대된 카드에 맞춰 마키와 바깥 여백은 섞이지 않게 한다.
+          const halfGap = (height - cardHeight * zoom) / 2;
+          const offset = centerOffset * (1 - eased);
+          const side = cardInset - (cardWidth * (zoom - 1)) / 2;
+          const radius = cardRadius * (1 - eased);
 
-        card.style.borderRadius = `${radius}px`;
+          card.style.borderRadius = `${radius}px`;
 
-        film.style.clipPath =
-          intro === 1
-            ? 'none'
-            : `inset(${halfGap - offset}px ${side}px ${halfGap + offset}px round ${radius * zoom}px)`;
+          film.style.clipPath =
+            intro === 1
+              ? 'none'
+              : `inset(${halfGap - offset}px ${side}px ${halfGap + offset}px round ${radius * zoom}px)`;
+
+          film.style.setProperty(
+            '--arrival-ink',
+            String(easeBetween(intro, 0.65, 1))
+          );
+        }
 
         film.style.opacity = String(easeBetween(intro, 0.28, 0.9));
-
-        film.style.setProperty(
-          '--arrival-ink',
-          String(easeBetween(intro, 0.65, 1))
-        );
-
         opening.toggleAttribute('data-finished', intro === 1);
         previousIntro = intro;
       }
@@ -181,6 +184,12 @@ export function CampusCinema({ children }: { children: ReactNode }) {
     function configure() {
       root?.toggleAttribute('data-motion', motion.matches);
 
+      card.style.removeProperty('transform');
+      card.style.removeProperty('border-radius');
+      card.style.removeProperty('--hero-ink');
+      film.style.removeProperty('clip-path');
+      film.style.removeProperty('--arrival-ink');
+
       if (motion.matches) {
         measure();
         observer.observe(stage);
@@ -189,22 +198,19 @@ export function CampusCinema({ children }: { children: ReactNode }) {
       } else {
         observer.disconnect();
         window.removeEventListener('scroll', schedule);
-        card.style.removeProperty('transform');
-        card.style.removeProperty('border-radius');
-        card.style.removeProperty('--hero-ink');
         film.style.removeProperty('opacity');
-        film.style.removeProperty('clip-path');
-        film.style.removeProperty('--arrival-ink');
         opening.removeAttribute('data-finished');
       }
     }
 
     configure();
     motion.addEventListener('change', configure);
+    mobile.addEventListener('change', configure);
 
     return () => {
       observer.disconnect();
       motion.removeEventListener('change', configure);
+      mobile.removeEventListener('change', configure);
       window.removeEventListener('scroll', schedule);
       cancelAnimationFrame(frame);
     };
