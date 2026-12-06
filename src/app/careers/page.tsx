@@ -18,8 +18,8 @@ export default function Page() {
       <header>
         <h1>채용공고</h1>
         <p>
-          훕스 링고는 외대생이 만드는 전공 언어 학습 서비스입니다. Product,
-          Engineering, Design &amp; Growth 세 파트에서 팀원을 모집합니다.
+          훕스링고는 외대생이 만드는, 외대생을 위한 전공 언어 학습 서비스예요.
+          Product, Engineering, Design &amp; Growth 세 파트에서 팀원을 모집해요.
         </p>
         <Link href='/careers/organization'>조직 소개 →</Link>
       </header>

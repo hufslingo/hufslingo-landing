@@ -1,5 +1,5 @@
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <style>@media(prefers-color-scheme:dark){svg{background:#fff;border-radius:15%}}</style>
-  <path fill="#343B40" d="M9 31L32 40L48 84L28 72Z M55 43L85 30L71 72L54 84Z M36 45L61 49L56 59L41 55Z M23 15L52 23L39 36L28 32Z"/>
+  <style>@media(prefers-color-scheme:dark){.symbol{fill:#fff}}</style>
+  <path class="symbol" fill="#343B40" d="M9 31L32 40L48 84L28 72Z M55 43L85 30L71 72L54 84Z M36 45L61 49L56 59L41 55Z M23 15L52 23L39 36L28 32Z"/>
   <path fill="#85CED1" d="M58 32L82 9L78 26Z"/>
 </svg>

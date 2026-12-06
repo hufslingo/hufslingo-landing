@@ -142,3 +142,14 @@ globalStyle(`${schedule} li::before`, {
   borderRadius: vars.radius.pill,
   background: vars.color.ink,
 });
+
+globalStyle(`${spreadbody} h3`, {
+  marginBlock: `${vars.space.lg} ${vars.space.sm}`,
+});
+
+globalStyle(`${spreadbody} ul`, {
+  paddingInlineStart: vars.space.lg,
+  lineHeight: 1.75,
+});
+
+globalStyle(`${spreadbody} li + li`, { marginTop: vars.space.xs });
