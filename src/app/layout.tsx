@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   openGraph: {
     images: [
       {
-        url: '/brand/hufs-lingo-petals.png',
-        width: 960,
+        url: '/brand/hufs-lingo-og.png',
+        width: 880,
         height: 440,
         alt: '훕스 링고의 브랜드 심벌 ‘꽃잎 사이’와 서비스명 HUFS Lingo',
       },

@@ -5,6 +5,7 @@ const { color, space } = vars;
 const gutter = 'clamp(24px, 6vw, 128px)';
 const sectionSpace = 'clamp(68px, 8vw, 128px)';
 const mobile = '(max-width: 720px)';
+const paperFade = 'clamp(80px, 18svh, 200px)';
 
 const lift = keyframes({
   from: { opacity: 0.25, transform: 'translateY(15px)' },
@@ -70,7 +71,7 @@ export const steps = style({
   listStyle: 'none',
   margin: 0,
   padding: 0,
-  background: `linear-gradient(165deg,${color.background},${color.brandSubtle} 18%,${color.selected} 58%,${color.background})`,
+  background: `linear-gradient(to top, ${color.background}, transparent ${paperFade}), linear-gradient(165deg,${color.background},${color.brandSubtle} 18%,${color.selected} 58%,${color.background})`,
 });
 
 globalStyle(`${steps} > li`, panel);
@@ -83,7 +84,8 @@ export const recruit = style({
   position: 'relative',
   isolation: 'isolate',
   overflow: 'hidden',
-  background: `color-mix(in srgb, ${color.brandSubtle} 65%, ${color.line}) url('/brand/fibers.svg') repeat`,
+  backgroundColor: `color-mix(in srgb, ${color.brandSubtle} 65%, ${color.line})`,
+  backgroundImage: `linear-gradient(to bottom, ${color.background}, transparent ${paperFade}), url('/brand/fibers.svg')`,
   selectors: {
     '&::before, &::after': {
       content: '""',
