@@ -4,7 +4,6 @@ const palette = {
   brand: { 600: '#5BB8BD', 500: '#85CED1', 200: '#E3F4F4', 100: '#EEF9F9' },
   white: { 300: '#E5E7EA', 200: '#F7F7F8', 100: '#FFFFFF' },
   black: { 600: '#16191D', 500: '#2A2F35', 400: '#6B7178', 300: '#B0B5BA' },
-  onBrand: '#173D42',
 } as const;
 
 /** 서비스 시안의 색, 글자, 간격, 모서리, 그림자, 움직임 값을 한곳에서 관리한다. */
@@ -23,17 +22,17 @@ export const vars = createGlobalTheme(':root', {
     inputBorder: palette.black[300],
     accent: palette.brand[500],
     accentHover: palette.brand[600],
-    accentPressed: `color-mix(in srgb, ${palette.brand[600]} 94%, ${palette.onBrand})`,
+    accentPressed: `color-mix(in srgb, ${palette.brand[600]} 94%, ${palette.black[500]})`,
     accentBright: palette.brand[500],
     accentLine: palette.brand[600],
-    onAccent: palette.onBrand,
+    onAccent: palette.black[500],
     background: palette.white[100],
     surface: palette.white[100],
     canvas: palette.white[200],
     canvasHover: '#EEF0F2',
     surfaceHover: palette.white[200],
     neutral: palette.white[200],
-    focus: palette.onBrand,
+    focus: palette.black[500],
     selected: palette.brand[200],
     selectedHover: `color-mix(in srgb, ${palette.brand[200]} 85%, ${palette.brand[500]})`,
     success: '#EBF7E9',
