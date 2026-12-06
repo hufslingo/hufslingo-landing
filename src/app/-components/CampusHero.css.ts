@@ -83,6 +83,7 @@ export const globalCampus = style([
 
 /** 가운데 두 줄 표제에 승인된 가변 글꼴 굵기를 적용한다. */
 export const title = style({
+  opacity: 'var(--hero-ink, 1)',
   fontSize: 'clamp(46px,6.7vw,100px)',
   fontWeight: 550,
   letterSpacing: '-.075em',
@@ -90,8 +91,23 @@ export const title = style({
   color: vars.color.ink,
 });
 
+const typeLetter = keyframes({ from: { opacity: 0 }, to: { opacity: 1 } });
+
+/** 줄 전체의 폭을 처음부터 확보해 타이핑 중에도 가운데 정렬을 유지한다. */
+export const titleLine = style({ display: 'block', whiteSpace: 'pre' });
+
+/** 한글 음절을 한 번에 나타내고 동작 줄이기 설정에서는 즉시 표시한다. */
+export const letter = style({
+  '@media': {
+    '(prefers-reduced-motion: no-preference)': {
+      animation: `${typeLetter} 1ms step-end backwards`,
+    },
+  },
+});
+
 /** 캠퍼스 이름은 사진 전환과 같은 주기로 바뀐다. */
 export const caption = style({
+  opacity: 'var(--hero-ink, 1)',
   position: 'absolute',
   left: '7%',
   bottom: vars.space.lg,
