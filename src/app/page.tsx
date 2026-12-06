@@ -1,3 +1,4 @@
+import { CampusCinema } from './-components/CampusCinema';
 import { CampusHero } from './-components/CampusHero';
 import { Link } from '@/components/ui/primitives/Link';
 import { DepartmentMarquee } from './-components/DepartmentMarquee';
@@ -9,6 +10,7 @@ export default function Home() {
     <>
       <CampusHero />
       <DepartmentMarquee />
+      <CampusCinema />
       <div className={styles.page}>
         <div className={styles.columns}>
           <section>
