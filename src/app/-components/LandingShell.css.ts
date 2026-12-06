@@ -24,3 +24,42 @@ export const footer = style({
   paddingBlock: vars.space.lg,
   borderTop: '1px solid ' + vars.color.line,
 });
+
+/** 페이지를 스크롤해도 서비스 진입 링크가 보인다. */
+export const header = style({
+  position: 'sticky',
+  top: 0,
+  zIndex: 10,
+  background: vars.color.surface,
+});
+
+/** 좁은 화면에서도 네 링크를 같은 순서로 읽도록 간격을 줄인다. */
+export const nav = style({
+  display: 'flex',
+  alignItems: 'center',
+  gap: 'clamp(8px, 2vw, 28px)',
+  paddingInline: 'clamp(8px, 4vw, 76px)',
+  height: 'clamp(59px, 6vw, 70px)',
+});
+
+/** 문자형 홈 링크에 서비스 이름의 위계를 준다. */
+export const brand = style({
+  fontSize: 'clamp(18px, 2.5vw, 26px)',
+  fontWeight: vars.fontWeight.heavy,
+  letterSpacing: '-.06em',
+  whiteSpace: 'nowrap',
+  color: vars.color.ink,
+  textDecoration: 'none',
+});
+
+/** 서비스 진입 링크를 메뉴의 오른쪽 끝에 둔다. */
+export const cta = style({
+  marginLeft: 'auto',
+  vars: { [vars.color.lineStrong]: vars.color.inputBorder },
+  '@media': {
+    '(max-width:600px)': {
+      fontSize: vars.fontSize.caption,
+      paddingInline: vars.space.compact,
+    },
+  },
+});

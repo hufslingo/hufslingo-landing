@@ -5,8 +5,8 @@ import { Link } from '@/components/ui/primitives/Link';
 import * as styles from './LandingNav.css';
 
 const destinations = [
-  ['/brand', '브랜드'],
-  ['/positions', '채용공고'],
+  ['/brand', 'Brand'],
+  ['/positions', 'Careers'],
 ];
 
 /** 직접 접속하거나 뒤로 이동해도 현재 페이지를 메뉴에 표시한다. */
