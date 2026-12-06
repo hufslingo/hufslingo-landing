@@ -65,9 +65,9 @@ export const vars = createGlobalTheme(':root', {
     overlay: 'rgba(22, 25, 29, 0.48)',
   },
   font: {
-    body: '"Noto Sans KR", system-ui, sans-serif',
-    numeric: '"Space Grotesk", "Noto Sans KR", sans-serif',
-    document: '"Source Serif 4", "Noto Sans KR", serif',
+    body: 'Pretendard, system-ui, sans-serif',
+    numeric: 'Pretendard, system-ui, sans-serif',
+    document: 'Pretendard, system-ui, sans-serif',
   },
   fontSize: {
     caption: '12px',

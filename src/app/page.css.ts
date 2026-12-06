@@ -1,104 +1,76 @@
 import { globalStyle, style } from '@vanilla-extract/css';
 import { vars } from '@/lib/styles/theme.css';
 
-/** 목련과 소개 문장을 나란히 두고 좁은 화면에서는 한 열로 읽는다. */
-export const hero = style({
-  display: 'grid',
-  gridTemplateColumns: 'minmax(0, 2fr) minmax(160px, 1fr)',
-  alignItems: 'center',
-  padding: 'clamp(28px, 6vw, 90px)',
-  gap: vars.space.xl,
-  background: vars.color.selected,
-  borderRadius: vars.radius.card,
-  wordBreak: 'keep-all',
-  '@media': {
-    '(max-width: 680px)': { gridTemplateColumns: '1fr', gap: vars.space.lg },
-  },
-});
-
-/** 첫 문장과 탐색 링크의 읽기 순서를 묶는다. */
-export const heroCopy = style({ display: 'grid', gap: vars.space.lg });
-
-/** 첫 화면의 두 줄 제목은 기기 너비에 맞춰 크기를 조절한다. */
-export const title = style({
-  fontSize: 'clamp(30px, 4.5vw, 68px)',
-  fontWeight: vars.fontWeight.black,
-  lineHeight: 1.18,
-  letterSpacing: '-0.055em',
-});
-
-/** 같은 페이지의 두 소개 영역으로 이동한다. */
-export const links = style({
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: vars.space.sm,
-});
-
-/** 작은 화면에서도 목련이 제목을 밀어내지 않게 한다. */
-export const symbol = style({
-  justifySelf: 'center',
-  '@media': { '(max-width: 680px)': { gridRow: 1, justifySelf: 'start' } },
-});
-
-globalStyle(`${symbol} img`, {
-  display: 'block',
-  width: 'clamp(150px, 18vw, 230px)',
-  height: 'auto',
-  '@media': { '(max-width: 680px)': { width: 70 } },
-});
-
-/** 구역 이름과 본문을 서로 다른 열에 놓아 긴 페이지를 훑기 쉽게 한다. */
-export const section = style({
-  display: 'grid',
-  gridTemplateColumns: 'minmax(130px, 1fr) minmax(0, 3fr)',
-  gap: vars.space.xl,
-  maxWidth: 1060,
+/** 첫 소개와 세 본문 열의 바깥 기준선을 맞춘다. */
+export const page = style({
+  width: 'min(calc(100% - clamp(40px, 8vw, 112px)), 1080px)',
   marginInline: 'auto',
-  paddingBlock: 'clamp(40px, 6vw, 84px)',
-  borderBottom: `1px solid ${vars.color.line}`,
-  scrollMarginTop: vars.layout.topbar,
+  paddingBottom: 'clamp(52px, 9vw, 128px)',
   wordBreak: 'keep-all',
+});
+
+/** 서비스명과 심벌이 본문보다 먼저 읽히도록 별도의 여백을 둔다. */
+export const intro = style({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: vars.space.lg,
+  paddingBlock: 'clamp(60px, 9vw, 132px)',
+});
+
+/** 영문 이름의 글자 사이 공간을 화면 크기에 맞춰 줄인다. */
+export const title = style({
+  fontSize: 'clamp(46px, 8vw, 112px)',
+  lineHeight: 1.02,
+  letterSpacing: '-.07em',
+  fontWeight: vars.fontWeight.bold,
+});
+
+/** 서비스 대상과 용도를 하나의 문장으로 읽도록 행간을 좁힌다. */
+export const description = style({
+  fontSize: 'clamp(21px, 2.5vw, 36px)',
+  lineHeight: 1.28,
+  letterSpacing: '-.04em',
+  marginTop: vars.space.lg,
+});
+
+/** 제목이 차지할 폭을 확보하면서 목련의 비율을 유지한다. */
+export const mark = style({ width: 'clamp(64px, 16vw, 200px)', flexShrink: 0 });
+
+globalStyle(`${mark} img`, { display: 'block', width: '100%', height: 'auto' });
+
+/** 데스크톱에서는 세 주제를 함께 훑고 휴대폰에서는 위에서부터 읽는다. */
+export const columns = style({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+  gap: 'clamp(28px, 4vw, 64px)',
+  borderTop: `1px solid ${vars.color.ink}`,
+  paddingTop: vars.space.xl,
   '@media': {
-    '(max-width: 680px)': { gridTemplateColumns: '1fr', gap: vars.space.md },
+    '(max-width: 760px)': { gridTemplateColumns: '1fr', gap: vars.space.xl },
   },
 });
 
-/** 긴 설명이 과도하게 넓어지지 않도록 행 길이를 제한한다. */
-export const story = style({
-  display: 'grid',
-  gap: vars.space.md,
-  maxWidth: '66ch',
+globalStyle(`${columns} h2`, {
+  fontSize: vars.fontSize.heading2,
+  letterSpacing: '-.045em',
+  marginBottom: vars.space.md,
 });
 
-globalStyle(`${story} h3`, {
-  margin: 0,
-  fontSize: 'clamp(24px, 3vw, 38px)',
-  lineHeight: vars.lineHeight.heading,
-  letterSpacing: '-0.04em',
+globalStyle(`${columns} p`, {
+  maxWidth: '58ch',
+  fontSize: vars.fontSize.body,
+  lineHeight: 1.75,
 });
 
-globalStyle(`${story} p, ${heroCopy} p`, {
-  margin: 0,
-  color: vars.color.body,
-  lineHeight: 1.8,
-});
+globalStyle(`${columns} p + p`, { marginTop: vars.space.compact });
 
-/** 학과 시범 운영의 역할을 정의 목록으로 연결한다. */
-export const roles = style({ margin: 0 });
-
-/** 역할명과 설명을 구분선으로 묶는다. */
-export const role = style({
-  paddingBlock: vars.space.md,
-  borderTop: `1px solid ${vars.color.line}`,
-});
-
-globalStyle(`${role} dt`, {
-  fontWeight: vars.fontWeight.bold,
-  color: vars.color.onAccent,
-});
-
-globalStyle(`${role} dd`, {
-  margin: '4px 0 0',
-  lineHeight: 1.7,
-  color: vars.color.body,
+/** 공고로 이동하는 본문 링크는 밑줄로 구분한다. */
+export const jobs = style({
+  display: 'inline-block',
+  marginTop: vars.space.md,
+  textDecoration: 'underline',
+  textDecorationColor: vars.color.accent,
+  textDecorationThickness: 2,
+  textUnderlineOffset: 4,
 });

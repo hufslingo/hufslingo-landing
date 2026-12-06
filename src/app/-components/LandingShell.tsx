@@ -1,12 +1,9 @@
-import { appLoginUrl } from '@/lib/config/appUrl';
-import { Link } from '@/components/ui/primitives/Link';
+import { LandingNav } from './LandingNav';
 import { TopNav } from '@/components/ui/layouts/TopNav';
 import { TopNavHeading } from '@/components/ui/layouts/TopNavHeading';
-import { HStack } from '@/components/ui/layouts/HStack';
 import { Text } from '@/components/ui/primitives/Text';
 import type { ReactNode } from 'react';
 import * as styles from './LandingShell.css';
-import { ButtonLink } from '@/components/ui/primitives/ButtonLink';
 import { BrandLogo } from './BrandLogo';
 
 /** 공개 화면은 학습 앱과 같은 브랜드를 유지하면서 간결한 진입 탐색을 제공한다. */
@@ -14,7 +11,7 @@ export function LandingShell({ children }: { children: ReactNode }) {
   return (
     <div className={styles.root}>
       <TopNav
-        label='서비스 소개'
+        label='주 메뉴'
         heading={
           <TopNavHeading
             heading='HUFS Lingo'
@@ -22,21 +19,11 @@ export function LandingShell({ children }: { children: ReactNode }) {
             logo={<BrandLogo />}
           />
         }
-        endContent={
-          <ButtonLink
-            href={appLoginUrl}
-            variant='secondary'>
-            로그인
-          </ButtonLink>
-        }
+        startContent={<LandingNav />}
       />
-      <main className={styles.main}>{children}</main>
+      <main>{children}</main>
       <footer className={styles.footer}>
-        <HStack gap={4}>
-          <Text weight='bold'>HUFS Lingo</Text>
-          <Text color='secondary'>한국외대 전공 외국어 학습 프로젝트</Text>
-          <Link href='#organization'>조직 소개</Link>
-        </HStack>
+        <Text weight='bold'>HUFS Lingo</Text>
       </footer>
     </div>
   );

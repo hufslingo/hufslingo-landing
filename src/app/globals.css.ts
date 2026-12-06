@@ -2,24 +2,10 @@ import { globalFontFace, globalStyle } from '@vanilla-extract/css';
 import { resetLayer } from '@/lib/styles/layers.css';
 import { vars } from '@/lib/styles/theme.css';
 
-globalFontFace('Noto Sans KR', {
-  src: 'url(/fonts/noto-sans-kr.woff2) format("woff2")',
+globalFontFace('Pretendard', {
+  src: 'url(/fonts/PretendardVariable.woff2) format("woff2")',
   fontStyle: 'normal',
   fontWeight: '100 900',
-  fontDisplay: 'swap',
-});
-
-globalFontFace('Space Grotesk', {
-  src: 'url(/fonts/space-grotesk.woff2) format("woff2")',
-  fontStyle: 'normal',
-  fontWeight: '300 700',
-  fontDisplay: 'swap',
-});
-
-globalFontFace('Source Serif 4', {
-  src: 'url(/fonts/source-serif-4.woff2) format("woff2")',
-  fontStyle: 'normal',
-  fontWeight: '200 900',
   fontDisplay: 'swap',
 });
 
