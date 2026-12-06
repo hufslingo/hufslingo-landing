@@ -1,6 +1,6 @@
 # HUFS Lingo 랜딩
 
-`pleasegraduate.me`에서 제공하는 소개와 로그인 없는 체험을 위한 독립 저장소다. 서비스 앱은 `https://app.pleasegraduate.me/login`으로 연결한다. Cloudflare Pages에서 독립적으로 정적 배포한다.
+`pleasegraduate.me`에서 제공하는 프로젝트와 조직 소개을 위한 독립 저장소다. 서비스 앱은 `https://app.pleasegraduate.me/login`으로 연결한다. Cloudflare Pages에서 독립적으로 정적 배포한다.
 
 Next.js 16, React, TypeScript, vanilla-extract를 사용한다. `output: 'export'`와 `images.unoptimized: true`로 서버 없이 `out/`을 생성한다. Next.js 전용 플러그인을 위해 개발·빌드는 webpack을 사용한다.
 

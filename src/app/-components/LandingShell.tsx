@@ -34,8 +34,8 @@ export function LandingShell({ children }: { children: ReactNode }) {
       <footer className={styles.footer}>
         <HStack gap={4}>
           <Text weight='bold'>HUFS Lingo</Text>
-          <Text color='secondary'>읽고, 듣고, 질문하며 나의 언어로.</Text>
-          <Link href={appLoginUrl}>학습 시작하기</Link>
+          <Text color='secondary'>한국외대 전공 외국어 학습 프로젝트</Text>
+          <Link href='#organization'>조직 소개</Link>
         </HStack>
       </footer>
     </div>

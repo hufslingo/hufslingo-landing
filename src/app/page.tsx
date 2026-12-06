@@ -1,146 +1,131 @@
-import { appLoginUrl } from '@/lib/config/appUrl';
 import { Section } from '@/components/ui/layouts/Section';
 import { Heading } from '@/components/ui/primitives/Heading';
-import { Text } from '@/components/ui/primitives/Text';
-import * as styles from './page.css';
 import { ButtonLink } from '@/components/ui/primitives/ButtonLink';
-import { DemoStudy } from './-components/DemoStudy';
-import { Badge } from '@/components/ui/primitives/Badge';
-import { Icon } from '@/components/ui/primitives/Icon';
-import { HeroDecor } from './-components/HeroDecor';
-import { MethodStrip } from './-components/MethodStrip';
-import { HowItWorksStep } from './-components/HowItWorksStep';
-import { SourceIllustration } from './-components/SourceIllustration';
-import { BlankIllustration } from './-components/BlankIllustration';
-import { QuestionIllustration } from './-components/QuestionIllustration';
+import { BrandLogo } from './-components/BrandLogo';
+import * as styles from './page.css';
 
-/** 준비된 체험과 서비스 앱 진입을 정적 소개 화면에 연결한다. */
+const roles = [
+  [
+    '학생',
+    '수업에서 만난 표현을 다시 읽고 들으며, 혼자 풀기 어려운 문장은 다른 학생과 학습도우미에게 질문합니다.',
+  ],
+  [
+    '학과 학습도우미',
+    '전공 언어를 배우는 학생들의 질문에 답하고, 학습 자료에서 어색한 번역이나 잘못된 표현을 찾아 검토합니다.',
+  ],
+  [
+    '운영자',
+    '학과와 연락해 언어별 자료를 모아 등록하고, 커뮤니티와 서비스 이용 현황을 관리합니다.',
+  ],
+];
+
+/** 프로젝트의 출발점과 학과별 협력 방식, 시범 운영 계획을 소개한다. */
 export default function Home() {
   return (
     <>
       <Section
         className={styles.hero}
         aria-labelledby='home-title'>
-        <HeroDecor />
-        <div className={styles.intro}>
-          <p className={styles.eyebrow}>
-            영어 · 태국어 PDF와 영어 영상으로 시작해요
-          </p>
+        <div className={styles.heroCopy}>
           <Heading
             level={1}
             id='home-title'
-            type='display-1'
-            weight='bold'
-            justify='center'
             className={styles.title}>
-            읽고, 듣고, 질문하며
-            <br />
-            <span className={styles.titleAccent}>나의 언어로.</span>
+            전공 외국어,
+            <br />첫 수업부터 졸업시험까지
           </Heading>
-          <Text
-            as='p'
-            display='block'
-            size='lg'
-            color='secondary'
-            justify='center'
-            className={styles.subtitle}>
-            내가 고른 PDF와 영상을 한 구절씩 풀어 보며 배워요. 모르는 부분은
-            조교와 함께 해결해요.
-          </Text>
-          <div className={styles.accountActions}>
+          <p>
+            훕스 링고는 한국외국어대학교 학생을 위한 언어 학습 프로젝트입니다.
+            수업에서 만난 외국어를 꾸준히 익혀 졸업시험을 준비할 수 있도록
+            돕습니다.
+          </p>
+          <nav
+            className={styles.links}
+            aria-label='소개 바로가기'>
+            <ButtonLink href='#project'>프로젝트 소개</ButtonLink>
             <ButtonLink
-              href={appLoginUrl}
-              size='large'>
-              학습 시작하기{' '}
-              <Icon
-                name='arrow-right'
-                size={16}
-              />
+              href='#organization'
+              variant='secondary'>
+              조직 소개
             </ButtonLink>
-            <ButtonLink
-              variant='secondary'
-              size='large'
-              href='#try-learning'>
-              로그인 없이 체험하기
-            </ButtonLink>
-          </div>
+          </nav>
+        </div>
+        <div className={styles.symbol}>
+          <BrandLogo size={230} />
         </div>
       </Section>
-      <MethodStrip />
       <Section
-        id='how-it-works'
-        className={styles.steps}
-        aria-label='학습 방법'>
+        id='project'
+        className={styles.section}
+        aria-labelledby='project-title'>
         <Heading
           level={2}
-          type='display-2'
-          weight='bold'
-          justify='center'>
-          내 자료로, 내 속도로.
+          id='project-title'>
+          프로젝트 소개
         </Heading>
-        <HowItWorksStep
-          number='01'
-          title='나의 자료에서 시작해요'
-          description='내 수업 PDF를 올리거나 운영자가 공개한 영상과 기사·블로그를 골라 공부해요.'
-          illustration={<SourceIllustration />}
-        />
-        <HowItWorksStep
-          number='02'
-          title='한 구절씩, 내 속도로'
-          description='영상 구절을 듣고 네 가지 보기에서 빈칸에 맞는 표현을 골라요. 풀 때마다 XP가 쌓여요.'
-          illustration={<BlankIllustration />}
-          reversed
-        />
-        <HowItWorksStep
-          number='03'
-          title='질문하고 다시 기억해요'
-          description='궁금한 구절을 골라 조교를 태그해 물어보고, 기억할 표현은 표현집에 모아 반복해서 복습해요.'
-          illustration={<QuestionIllustration />}
-        />
-      </Section>
-      <Section
-        id='try-learning'
-        className={styles.demo}
-        aria-labelledby='demo-title'>
-        <div className={styles.demoHeading}>
-          <div className={styles.demoIntro}>
-            <Badge tone='brand'>로그인 없이 체험하기</Badge>
-            <Heading
-              level={2}
-              id='demo-title'
-              type='display-3'
-              weight='bold'>
-              한 구절만 직접 들어볼까요?
-            </Heading>
-            <Text
-              as='p'
-              display='block'
-              color='secondary'>
-              구절을 듣고 보기를 고르세요. 놓친 부분은 다시 들을 수 있어요.
-            </Text>
-          </div>
-          <span className={styles.demoNote}>영어 영상 듣기 체험</span>
+        <div className={styles.story}>
+          <h3>수업에서 읽은 문장을 졸업시험까지 가져갈 수 있을까?</h3>
+          <p>
+            이중전공 수업과 취업 준비가 겹치면 전공 언어 공부는 뒤로 밀리기
+            쉽습니다. 시험 기간에는 원문에서 단어를 찾고 번역을 정리하는 데에도
+            시간이 듭니다. 특히 소수어는 한국어로 된 중급 자료와 원어민 음성을
+            찾는 일부터 어렵습니다.
+          </p>
+          <p>
+            훕스 링고는 학생이 이미 읽는 수업 자료에서 출발합니다. 저학년은 수업
+            원문과 영상으로 듣기와 읽기에 익숙해지고, 졸업을 앞둔 학생은 자주
+            틀린 표현을 모아 FLEX형 문제로 다시 연습하는 것이 목표입니다.
+          </p>
         </div>
-        <DemoStudy />
       </Section>
       <Section
-        className={styles.account}
-        aria-labelledby='closing-title'>
+        id='organization'
+        className={styles.section}
+        aria-labelledby='organization-title'>
         <Heading
           level={2}
-          id='closing-title'
-          type='display-2'
-          weight='bold'
-          color='inherit'
-          justify='center'>
-          오늘 첫 구절을 풀어 볼까요?
+          id='organization-title'>
+          조직 소개
         </Heading>
-        <ButtonLink
-          href={appLoginUrl}
-          size='large'
-          className={styles.closingAction}>
-          학습 시작하기
-        </ButtonLink>
+        <div className={styles.story}>
+          <h3>학과 안에서 질문과 답이 이어지도록</h3>
+          <p>
+            학과별 시범 운영에서는 학생과 학습도우미, 운영자가 다음과 같이
+            역할을 나눌 계획입니다.
+          </p>
+          <dl className={styles.roles}>
+            {roles.map(([role, description]) => (
+              <div
+                key={role}
+                className={styles.role}>
+                <dt>{role}</dt>
+                <dd>{description}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Section>
+      <Section
+        className={styles.section}
+        aria-labelledby='plan-title'>
+        <Heading
+          level={2}
+          id='plan-title'>
+          진행 계획
+        </Heading>
+        <div className={styles.story}>
+          <h3>먼저 한두 학과에서 시작합니다</h3>
+          <p>
+            학생 인터뷰와 설문으로 어떤 자료가 부족한지 확인하고, 학과와 협의해
+            첫 버전의 학습 자료를 준비합니다. 이후 1~2개 학과에서 2~4주간 시범
+            운영하며 연습 문제 정답률과 수업 시험 준비 시간이 어떻게 달라지는지
+            살펴볼 계획입니다.
+          </p>
+          <p>
+            시범 운영 결과를 바탕으로 참여 학과와 언어를 늘리고,
+            특수외국어교육진흥원 자료와의 연계도 추진할 예정입니다.
+          </p>
+        </div>
       </Section>
     </>
   );

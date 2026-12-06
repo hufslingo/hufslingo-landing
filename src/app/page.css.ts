@@ -1,158 +1,104 @@
-import { keyframes, style } from '@vanilla-extract/css';
+import { globalStyle, style } from '@vanilla-extract/css';
 import { vars } from '@/lib/styles/theme.css';
 
-const rise = keyframes({
-  from: { opacity: 0, transform: 'translateY(20px)' },
-  to: { opacity: 1, transform: 'none' },
-});
-
-const riseIn = style({
-  animation: `${rise} 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both`,
-  '@media': { '(prefers-reduced-motion: reduce)': { animation: 'none' } },
-});
-
-/** 소개 문구를 가운데에 두고 떠 있는 장식의 기준 상자가 된다. */
+/** 목련과 소개 문장을 나란히 두고 좁은 화면에서는 한 열로 읽는다. */
 export const hero = style({
-  position: 'relative',
-  display: 'flex',
-  flexDirection: 'column',
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, 2fr) minmax(160px, 1fr)',
   alignItems: 'center',
-  textAlign: 'center',
-  margin: 0,
-  padding: '96px 24px 72px',
-  '@media': { '(max-width: 800px)': { padding: '40px 0 48px' } },
-});
-
-/** 소개 문구가 장식 위에 오도록 쌓임 순서를 올린다. */
-export const intro = style({
-  position: 'relative',
-  zIndex: 1,
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  width: '100%',
-});
-
-/** 지원 자료 범위를 아이콘 없는 회색 알약 머리표로 가장 먼저 떠오르게 한다. */
-export const eyebrow = style([
-  riseIn,
-  {
-    display: 'inline-flex',
-    margin: 0,
-    padding: '6px 12px',
-    borderRadius: vars.radius.pill,
-    background: vars.color.canvas,
-    color: vars.color.body,
-    fontSize: vars.fontSize.label,
-    fontWeight: 800,
+  padding: 'clamp(28px, 6vw, 90px)',
+  gap: vars.space.xl,
+  background: vars.color.selected,
+  borderRadius: vars.radius.card,
+  wordBreak: 'keep-all',
+  '@media': {
+    '(max-width: 680px)': { gridTemplateColumns: '1fr', gap: vars.space.lg },
   },
-]);
-
-/** 제목을 머리표 바로 뒤에 떠오르게 한다. */
-export const riseSecond = style([riseIn, { animationDelay: '0.12s' }]);
-
-/** 설명과 시작 동작을 마지막에 떠오르게 한다. */
-export const riseThird = style([riseIn, { animationDelay: '0.24s' }]);
-
-/** 소개 제목을 화면 폭에 맞춰 크고 굵게 키운다. */
-export const title = style([
-  riseSecond,
-  {
-    marginTop: 24,
-    fontSize: 'clamp(34px, 6.4vw, 64px)',
-    fontWeight: 900,
-    lineHeight: 1.15,
-    letterSpacing: '-0.04em',
-    // 한국어 어절 중간에서 줄이 끊기지 않게 한다.
-    wordBreak: 'keep-all',
-  },
-]);
-
-/** 제목 둘째 줄을 브랜드 청록으로 강조한다. */
-export const titleAccent = style({ color: vars.color.onAccent });
-
-/** 설명 문단을 읽기 좋은 폭으로 제한한다. */
-export const subtitle = style([
-  riseThird,
-  { maxWidth: 520, marginTop: 24, lineHeight: 1.7, wordBreak: 'keep-all' },
-]);
-
-/** 시작과 체험 동작을 가운데에서 나란히 비교하게 한다. */
-export const accountActions = style([
-  riseThird,
-  {
-    display: 'flex',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 12,
-    marginTop: 36,
-  },
-]);
-
-/** 학습 순서를 가운데 제목 아래 엇갈린 행으로 나열한다. */
-export const steps = style({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: 72,
-  maxWidth: 1080,
-  marginInline: 'auto',
-  marginBlock: 0,
-  padding: '96px 0',
-  scrollMarginTop: 32,
-  '@media': { '(max-width: 800px)': { gap: 48, padding: '56px 0' } },
 });
 
-/** 기존의 실제 영상 체험을 둥근 테두리 판 안에 묶는다. */
-export const demo = style({
-  scrollMarginTop: 32,
-  margin: '0 0 64px',
-  padding: 32,
-  border: '1px solid ' + vars.color.line,
-  borderRadius: 28,
-  background: vars.color.surface,
-  '@media': { '(max-width: 800px)': { padding: 16, borderRadius: 20 } },
+/** 첫 문장과 탐색 링크의 읽기 순서를 묶는다. */
+export const heroCopy = style({ display: 'grid', gap: vars.space.lg });
+
+/** 첫 화면의 두 줄 제목은 기기 너비에 맞춰 크기를 조절한다. */
+export const title = style({
+  fontSize: 'clamp(30px, 4.5vw, 68px)',
+  fontWeight: vars.fontWeight.black,
+  lineHeight: 1.18,
+  letterSpacing: '-0.055em',
 });
 
-/** 체험 목적과 체험 모드를 본문 위에서 정리한다. */
-export const demoHeading = style({
+/** 같은 페이지의 두 소개 영역으로 이동한다. */
+export const links = style({
   display: 'flex',
   flexWrap: 'wrap',
-  justifyContent: 'space-between',
-  alignItems: 'flex-end',
-  gap: 16,
+  gap: vars.space.sm,
 });
 
-/** 체험 머리표, 제목, 설명을 세로로 쌓는다. */
-export const demoIntro = style({
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'flex-start',
-  gap: 10,
+/** 작은 화면에서도 목련이 제목을 밀어내지 않게 한다. */
+export const symbol = style({
+  justifySelf: 'center',
+  '@media': { '(max-width: 680px)': { gridRow: 1, justifySelf: 'start' } },
 });
 
-/** 공개 체험의 범위를 보조 문구로 표시한다. */
-export const demoNote = style({
-  color: vars.color.muted,
-  fontSize: vars.fontSize.caption,
+globalStyle(`${symbol} img`, {
+  display: 'block',
+  width: 'clamp(150px, 18vw, 230px)',
+  height: 'auto',
+  '@media': { '(max-width: 680px)': { width: 70 } },
 });
 
-/** 체험 이후의 로그인 진입을 어두운 띠 하나에 모은다. */
-export const account = style({
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  gap: 20,
-  margin: 0,
-  padding: '72px 24px',
-  borderRadius: 28,
-  background: vars.color.ink,
-  color: vars.color.onDark,
-  textAlign: 'center',
+/** 구역 이름과 본문을 서로 다른 열에 놓아 긴 페이지를 훑기 쉽게 한다. */
+export const section = style({
+  display: 'grid',
+  gridTemplateColumns: 'minmax(130px, 1fr) minmax(0, 3fr)',
+  gap: vars.space.xl,
+  maxWidth: 1060,
+  marginInline: 'auto',
+  paddingBlock: 'clamp(40px, 6vw, 84px)',
+  borderBottom: `1px solid ${vars.color.line}`,
+  scrollMarginTop: vars.layout.topbar,
+  wordBreak: 'keep-all',
   '@media': {
-    '(max-width: 800px)': { padding: '48px 20px', borderRadius: 20 },
+    '(max-width: 680px)': { gridTemplateColumns: '1fr', gap: vars.space.md },
   },
 });
 
-/** 어두운 띠의 체험 버튼은 시안처럼 넓은 최소 폭으로 눈에 띄게 한다. */
-export const closingAction = style({ minWidth: 220 });
+/** 긴 설명이 과도하게 넓어지지 않도록 행 길이를 제한한다. */
+export const story = style({
+  display: 'grid',
+  gap: vars.space.md,
+  maxWidth: '66ch',
+});
+
+globalStyle(`${story} h3`, {
+  margin: 0,
+  fontSize: 'clamp(24px, 3vw, 38px)',
+  lineHeight: vars.lineHeight.heading,
+  letterSpacing: '-0.04em',
+});
+
+globalStyle(`${story} p, ${heroCopy} p`, {
+  margin: 0,
+  color: vars.color.body,
+  lineHeight: 1.8,
+});
+
+/** 학과 시범 운영의 역할을 정의 목록으로 연결한다. */
+export const roles = style({ margin: 0 });
+
+/** 역할명과 설명을 구분선으로 묶는다. */
+export const role = style({
+  paddingBlock: vars.space.md,
+  borderTop: `1px solid ${vars.color.line}`,
+});
+
+globalStyle(`${role} dt`, {
+  fontWeight: vars.fontWeight.bold,
+  color: vars.color.onAccent,
+});
+
+globalStyle(`${role} dd`, {
+  margin: '4px 0 0',
+  lineHeight: 1.7,
+  color: vars.color.body,
+});
