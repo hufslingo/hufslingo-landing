@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Button } from '@/components/ui/primitives/Button';
+import { ButtonLink } from '@/components/ui/primitives/ButtonLink';
 import { jobs } from '../jobs';
 import * as styles from './page.css';
 
@@ -38,14 +38,14 @@ export default async function JobPage({ params }: Props) {
       <div className={styles.columns}>
         <div className={styles.body}>{job.body}</div>
         <aside className={styles.apply}>
-          <Button
-            disabled
+          <ButtonLink
+            href='https://docs.google.com/forms/d/e/1FAIpQLSfO-ZFim3qu9qoi9lCbdSpMoNqvPBMkenVQ8vFaaNkpVijOQw/viewform?usp=publish-editor'
             variant='ink'
             shape='rounded'
             size='large'
             className={styles.action}>
             지원하기
-          </Button>
+          </ButtonLink>
         </aside>
       </div>
     </article>
