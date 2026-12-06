@@ -17,23 +17,20 @@ export const root = style({
   background: vars.color.background,
 });
 
-/** 하단 안내는 콘텐츠 폭과 같은 기준선에 둔다. */
-export const footer = style({
-  width: 'min(calc(100% - clamp(40px, 8vw, 112px)), 1080px)',
-  marginInline: 'auto',
-  paddingBlock: vars.space.lg,
-  borderTop: '1px solid ' + vars.color.line,
-});
-
-/** 페이지를 스크롤해도 서비스 진입 링크가 보인다. */
+/** 일반 페이지에서는 스크롤 중에도 주 메뉴를 표시한다. */
 export const header = style({
   position: 'sticky',
+  selectors: {
+    [`${root}:has([data-campus-sequence][data-motion]) &`]: {
+      position: 'relative',
+    },
+  },
   top: 0,
   zIndex: 10,
   background: vars.color.surface,
 });
 
-/** 좁은 화면에서도 네 링크를 같은 순서로 읽도록 간격을 줄인다. */
+/** 좁은 화면에서는 주 메뉴의 링크 간격을 줄인다. */
 export const nav = style({
   display: 'flex',
   alignItems: 'center',
@@ -44,22 +41,13 @@ export const nav = style({
 
 /** 문자형 홈 링크에 서비스 이름의 위계를 준다. */
 export const brand = style({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: vars.space.xs,
   fontSize: 'clamp(18px, 2.5vw, 26px)',
   fontWeight: vars.fontWeight.heavy,
   letterSpacing: '-.06em',
   whiteSpace: 'nowrap',
   color: vars.color.ink,
   textDecoration: 'none',
-});
-
-/** 서비스 진입 링크를 메뉴의 오른쪽 끝에 둔다. */
-export const cta = style({
-  marginLeft: 'auto',
-  vars: { [vars.color.lineStrong]: vars.color.inputBorder },
-  '@media': {
-    '(max-width:600px)': {
-      fontSize: vars.fontSize.caption,
-      paddingInline: vars.space.compact,
-    },
-  },
 });
