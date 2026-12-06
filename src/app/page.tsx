@@ -40,7 +40,7 @@ export default function Home() {
             </p>
             <Link
               className={styles.jobs}
-              href='/positions'>
+              href='/careers'>
               채용공고 보기
             </Link>
           </section>

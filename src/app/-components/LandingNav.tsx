@@ -6,7 +6,7 @@ import * as styles from './LandingNav.css';
 
 const destinations = [
   ['/brand', 'Brand'],
-  ['/positions', 'Careers'],
+  ['/careers', 'Careers'],
 ];
 
 /** 직접 접속하거나 뒤로 이동해도 현재 페이지를 메뉴에 표시한다. */
