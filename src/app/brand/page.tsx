@@ -14,12 +14,12 @@ export default function Page() {
   return (
     <IntroArticle title='브랜드'>
       <section>
-        <h2>배웅하는 목련</h2>
+        <h2>꽃잎 사이</h2>
         <div>
           <BrandLogo size={156} />
           <p>
-            흰 꽃잎 세 장이 작은 꽃술을 감싸고 있습니다. 함께 공부하던 학생이
-            시험을 마치고 자기 길로 나아가는 순간을 오른쪽 위로 떠나는 꽃잎 한
+            짙은 회색 꽃잎 사이로 청록색 꽃잎 한 장이 오른쪽 위로 떠납니다. 함께
+            공부하던 학생이 시험을 마치고 자기 길로 나아가는 순간을 이 꽃잎 한
             장에 담았습니다.
           </p>
         </div>
@@ -29,7 +29,7 @@ export default function Page() {
         <div>
           <span className={styles.swatch} />
           <p>
-            목련에서 떨어져 나오는 꽃잎 한 장의 색입니다. 화면에서 쓰는 값은
+            오른쪽 위로 떠나는 꽃잎의 색입니다. 화면에서 쓰는 값은
             #85CED1입니다.
           </p>
         </div>
