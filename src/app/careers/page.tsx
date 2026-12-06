@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { jobs } from './jobs';
-import { IntroArticle } from '../-components/IntroArticle';
+import * as styles from './page.css';
 import { Link } from '@/components/ui/primitives/Link';
 
 /** 페이지 제목과 대표 주소를 검색 결과에 제공한다. */
@@ -11,22 +11,41 @@ export const metadata: Metadata = {
 
 /** 훕스 링고의 채용공고 정보를 독립 주소에서 제공한다. */
 export default function Page() {
+  const groups = [...new Set(jobs.map((job) => job.group))];
+
   return (
-    <IntroArticle title='채용공고'>
-      {[...new Set(jobs.map((job) => job.group))].map((group) => (
-        <section key={group}>
-          <h2>{group}</h2>
-          <ul>
-            {jobs
-              .filter((job) => job.group === group)
-              .map((job) => (
+    <article className={styles.page}>
+      <header>
+        <h1>채용공고</h1>
+        <p>
+          훕스 링고는 외대생이 만드는 전공 언어 학습 서비스입니다. Product,
+          Engineering, Design &amp; Growth 세 파트에서 팀원을 모집합니다.
+        </p>
+        <Link href='/careers/organization'>조직 소개 →</Link>
+      </header>
+      <h2>
+        모집 중인 포지션 <small>{jobs.length}</small>
+      </h2>
+      {groups.map((group) => {
+        const roles = jobs.filter((job) => job.group === group);
+
+        return (
+          <section
+            key={group}
+            className={styles.group}>
+            <h3>
+              {group} <small>{roles.length}</small>
+            </h3>
+            <ul>
+              {roles.map((job) => (
                 <li key={job.slug}>
                   <Link href={`/careers/${job.slug}`}>{job.title}</Link>
                 </li>
               ))}
-          </ul>
-        </section>
-      ))}
-    </IntroArticle>
+            </ul>
+          </section>
+        );
+      })}
+    </article>
   );
 }
