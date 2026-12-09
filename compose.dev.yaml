@@ -10,6 +10,8 @@ services:
             - node_modules/
             - .next/
             - out/
+            - coverage/
+            - next-env.d.ts
             - .git/
             - .env
             - .env.*
