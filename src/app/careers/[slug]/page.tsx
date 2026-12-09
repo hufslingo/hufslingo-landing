@@ -1,3 +1,5 @@
+import { Link } from '@/components/ui/primitives/Link';
+import { Badge } from '@/components/ui/primitives/Badge';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ButtonLink } from '@/components/ui/primitives/ButtonLink';
@@ -32,20 +34,39 @@ export default async function JobPage({ params }: Props) {
   return (
     <article className={styles.page}>
       <header>
-        <p>{job.group}</p>
+        <p>
+          {job.group}
+          {job.closed && (
+            <>
+              {' '}
+              <Badge
+                size='small'
+                shape='square'>
+                모집 마감
+              </Badge>
+            </>
+          )}
+        </p>
         <h1 className={styles.title}>{job.title}</h1>
       </header>
       <div className={styles.columns}>
         <div className={styles.body}>{job.body}</div>
         <aside className={styles.apply}>
-          <ButtonLink
-            href='https://docs.google.com/forms/d/e/1FAIpQLSfO-ZFim3qu9qoi9lCbdSpMoNqvPBMkenVQ8vFaaNkpVijOQw/viewform?usp=publish-editor'
-            variant='ink'
-            shape='rounded'
-            size='large'
-            className={styles.action}>
-            지원하기
-          </ButtonLink>
+          {job.closed ? (
+            <>
+              <p>이 포지션은 모집이 마감됐어요.</p>
+              <Link href='/careers'>모집 중인 포지션 보기 →</Link>
+            </>
+          ) : (
+            <ButtonLink
+              href='https://docs.google.com/forms/d/e/1FAIpQLSfO-ZFim3qu9qoi9lCbdSpMoNqvPBMkenVQ8vFaaNkpVijOQw/viewform?usp=publish-editor'
+              variant='ink'
+              shape='rounded'
+              size='large'
+              className={styles.action}>
+              지원하기
+            </ButtonLink>
+          )}
         </aside>
       </div>
     </article>

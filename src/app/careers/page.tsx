@@ -1,3 +1,4 @@
+import { Badge } from '@/components/ui/primitives/Badge';
 import type { Metadata } from 'next';
 import { jobs } from './jobs';
 import * as styles from './page.css';
@@ -24,7 +25,8 @@ export default function Page() {
         <Link href='/careers/organization'>조직 소개 →</Link>
       </header>
       <h2>
-        모집 중인 포지션 <small>{jobs.length}</small>
+        채용 포지션{' '}
+        <small>모집 중 {jobs.filter((job) => !job.closed).length}</small>
       </h2>
       {groups.map((group) => {
         const roles = jobs.filter((job) => job.group === group);
@@ -39,7 +41,19 @@ export default function Page() {
             <ul>
               {roles.map((job) => (
                 <li key={job.slug}>
-                  <Link href={`/careers/${job.slug}`}>{job.title}</Link>
+                  <Link href={`/careers/${job.slug}`}>
+                    {job.title}
+                    {job.closed && (
+                      <>
+                        {' '}
+                        <Badge
+                          size='small'
+                          shape='square'>
+                          모집 마감
+                        </Badge>
+                      </>
+                    )}
+                  </Link>
                 </li>
               ))}
             </ul>

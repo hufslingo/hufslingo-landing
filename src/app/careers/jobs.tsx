@@ -184,6 +184,7 @@ export const jobs = [
     slug: 'product-engineer-fullstack',
     group: 'Engineering',
     title: 'Product Engineer (Fullstack · AI-Native)',
+    closed: true,
     source: 'https://app.notion.com/p/42d3b4cce74081b0b890ece6213fd8ca',
     body: (
       <>
@@ -483,6 +484,7 @@ export const jobs = [
     slug: 'devops-infra-engineer',
     group: 'Engineering',
     title: 'Infra Engineer',
+    closed: true,
     source: 'https://app.notion.com/p/42d3b4cce740813f8abac7c33a262084',
     body: (
       <>
