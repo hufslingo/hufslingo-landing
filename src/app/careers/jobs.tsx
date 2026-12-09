@@ -218,9 +218,7 @@ export const jobs = [
             <li>백엔드: Spring Boot 3.5 (JVM 17)</li>
             <li>데이터 접근·마이그레이션: Spring JDBC, Flyway</li>
             <li>DB: PostgreSQL 16</li>
-            <li>
-              인프라: 홈서버, Docker Compose, Cloudflare Tunnel, Caddy, Nginx
-            </li>
+            <li>인프라: 홈서버, Docker Compose, Cloudflare Tunnel, Nginx</li>
             <li>CI/CD: GitHub Actions</li>
           </ul>
         </section>
@@ -540,7 +538,7 @@ export const jobs = [
           <ul>
             <li>운영체제: Ubuntu 24.04 LTS</li>
             <li>컨테이너: Docker Compose</li>
-            <li>외부 연결·프록시: Cloudflare Tunnel, Caddy, Nginx</li>
+            <li>외부 연결·프록시: Cloudflare Tunnel, Nginx</li>
             <li>CI/CD: GitHub Actions</li>
             <li>
               운영 대상: Spring Boot 3.5 백엔드, React 프론트엔드, PostgreSQL 16
