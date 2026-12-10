@@ -607,6 +607,7 @@ export const jobs = [
     slug: 'security-engineer',
     group: 'Engineering',
     title: 'Security Engineer',
+    closed: true,
     source: 'https://app.notion.com/p/42d3b4cce7408135a587e3c5823eb3ef',
     body: (
       <>
