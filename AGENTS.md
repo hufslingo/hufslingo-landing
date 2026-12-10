@@ -34,7 +34,7 @@
 
 ## 분리된 저장소
 
-- 프론트엔드: `../graduate-me-frontend`
-- Spring API와 분석 워커: `../graduate-me-backend`
-- 랜딩 저장소는 `../graduate-me-landing`이다. 필요한 UI는 복사하여 관리하고 다른 저장소 소스를 직접 import하지 않는다.
+- 프론트엔드: `../hufslingo-frontend`
+- Spring API와 분석 워커: `../hufslingo-backend`
+- 랜딩 저장소는 `../hufslingo-landing`이다. 필요한 UI는 복사하여 관리하고 다른 저장소 소스를 직접 import하지 않는다.
 - 개발 서버는 `pnpm dev`로 Docker Compose에서 실행한다. `dev:app`은 컨테이너 내부 실행 명령이다.

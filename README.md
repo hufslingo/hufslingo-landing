@@ -52,6 +52,6 @@ Cloudflare Pages의 Next.js 정적 내보내기 안내: https://developers.cloud
 
 ## 이전 소스와 체험
 
-화면·UI·스타일은 `graduate-me-frontend`의 `3c2348f^`에서 필요한 파일만 복사했다. 로그인 상태 분기와 AuthButton은 제거했다. 저장소 간 import는 없다.
+화면·UI·스타일은 `hufslingo-frontend`의 `3c2348f^`에서 필요한 파일만 복사했다. 로그인 상태 분기와 AuthButton은 제거했다. 저장소 간 import는 없다.
 
 `src/domains/demo/config/lesson.json`에는 기존 공개 데모의 준비된 구절 10개를 저장했다. 자료 준비·채점·힌트·구절 이동은 API 없이 동작하며 새 AI 요청을 만들지 않는다. 영상 불러오기를 누른 뒤에만 YouTube iframe SDK와 영상에 연결한다. 영상 제공자의 임베드 허용·네트워크 상태에 따라 재생은 제한될 수 있다. 답안은 전송·영구 저장하지 않으며 새로고침하면 초기화된다.

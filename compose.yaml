@@ -1,4 +1,4 @@
-name: graduate-me-landing
+name: hufslingo-landing
 services:
   landing:
     build:
