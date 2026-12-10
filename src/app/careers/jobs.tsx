@@ -328,6 +328,7 @@ export const jobs = [
     slug: 'ai-engineer-llm-application',
     group: 'Engineering',
     title: 'AI Engineer (LLM Application)',
+    closed: true,
     source: 'https://app.notion.com/p/42e3b4cce74081d2a808c3202fcadfe1',
     body: (
       <>
